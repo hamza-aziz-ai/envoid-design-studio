@@ -29,6 +29,7 @@ ap.add_argument("--spp", type=int, default=64)
 ap.add_argument("--scale", type=int, default=100)
 ap.add_argument("--chapter", type=int, default=44)
 o = ap.parse_args(sys.argv[sys.argv.index("--") + 1:])
+o.out = os.path.abspath(o.out)  # Blender resolves a relative path against the drive root
 CH = o.chapter
 TAIL = 8
 PHONE = o.fmt == "m"
