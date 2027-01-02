@@ -9,7 +9,9 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bone);color:var(--ink);font:400 17px/1.7 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img,svg{max-width:100%;display:block}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.04;margin:0}
+/* Georgia at the width of Fraunces, so headings do not rewrap when the font arrives. */
+@font-face{font-family:"Fraunces stand-in";src:local("Georgia");size-adjust:86%}
+h1,h2,h3{font-family:Fraunces,"Fraunces stand-in",Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.04;margin:0}
 h1{font-size:var(--h1)}
 h2{font-size:var(--h2)}
 h3{font-size:1.2rem;line-height:1.25;letter-spacing:-.01em}
