@@ -14,6 +14,7 @@ A fourteen-page static marketing website for an architecture practice, served fr
 | `services/` and its five children, `architects-in-ghaziabad/`, `interior-designers-in-ghaziabad/`, `architects-in-noida/` | Service and service-area pages, written for local search | One shared layout; each carries `WebPage`, `Service`, `BreadcrumbList` and `FAQPage` |
 | `thanks/index.html`, `404.html` | Form landing and not-found pages | `noindex`; `404.html` carries `<base href="/">` |
 | `styles.css` | Every rule on every page | One stylesheet, no preprocessor, no critical-CSS split |
+| `story.js` | The home page's pinned scenes, and the film that follows the scroll | Pure presentation. The page is complete without it (D-030) |
 | `main.js` | Navigation state, scroll reveal, footer year, gallery lightbox | Pure presentation. Nothing here touches visitor data |
 | `contact.js` | Enquiry validation and delivery | The only module that handles visitor input |
 | `assets/` | 131 files: photography, logo, favicons, generated width variants | 64 WebP, 67 JPEG/PNG, across `assets/` and `assets/projects/` |

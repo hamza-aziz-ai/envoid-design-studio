@@ -66,31 +66,56 @@ a{color:inherit;text-decoration:none;transition:color .3s var(--ease)}
 .nav--open .burger span:first-child{transform:translateY(3.75px) rotate(45deg)}
 .nav--open .burger span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
 
-/* hero */
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;background:var(--ink);color:var(--bone);overflow:hidden}
-.hero__bg{position:absolute;inset:0;background:
-  radial-gradient(120% 90% at 78% 8%,rgba(184,138,82,.42),transparent 60%),
-  linear-gradient(200deg,rgba(38,35,32,.92) 0%,rgba(20,20,20,.86) 55%,rgba(12,12,12,.94) 100%),
-  url(assets/hero.jpg) center/cover no-repeat #141414}
-/* Same hero, WebP where the browser supports image-set: ~35% fewer bytes on
-   the largest asset the first screen needs. The rule above stays as the
-   fallback, so a browser without image-set() still gets the JPEG. */
-.hero__bg{background-image:
-  radial-gradient(120% 90% at 78% 8%,rgba(184,138,82,.42),transparent 60%),
-  linear-gradient(200deg,rgba(38,35,32,.92) 0%,rgba(20,20,20,.86) 55%,rgba(12,12,12,.94) 100%),
-  image-set(url(assets/hero-1200.webp) type("image/webp"),url(assets/hero.jpg) type("image/jpeg"))}
-.hero__bg::after{content:"";position:absolute;inset:0;opacity:.5;background:
-  repeating-linear-gradient(90deg,rgba(246,243,238,.05) 0 1px,transparent 1px 11vw),
-  repeating-linear-gradient(0deg,rgba(246,243,238,.04) 0 1px,transparent 1px 9vw)}
-.hero__inner{position:relative;padding-block:clamp(130px,18vh,190px) clamp(48px,7vh,76px);width:100%}
+/* story: the home page's opening. By default six full stills in normal flow,
+   which is what no-JS, reduced motion and data saving get. .story--on, set by
+   story.js, pins the stage and stacks the scenes under a film. */
+.story{position:relative;background:var(--ink);color:var(--bone)}
+.scene{position:relative;min-height:100svh;display:flex;align-items:flex-end}
+.scene picture{position:absolute;inset:0;z-index:0}
+.scene img,.story__film{width:100%;height:100%;object-fit:cover}
+/* Shade for the words at the foot and the navigation at the top. */
+.scene::after,.story__stage::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(12,12,12,.62) 0%,rgba(12,12,12,0) 24%,rgba(12,12,12,0) 42%,rgba(12,12,12,.8) 100%)}
+.scene__copy{position:relative;z-index:3;width:100%;padding-block:130px clamp(84px,11vh,120px)}
+/* On a phone the first words stand over the sunrise and the last over a pale table: shade that comes and goes with them. */
+@media (max-aspect-ratio:1/1){.scene--shade .scene__copy::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,12,12,0) 0,rgba(12,12,12,.56) 120px,rgba(12,12,12,.5) 60%,rgba(12,12,12,0) 100%)}}
+.scene h2{font-size:clamp(2.5rem,6vw,5rem)}
+.scene h1 em,.scene h2 em{color:var(--brass-lt)}
+.scene__copy>p:not(.eyebrow){margin:22px 0 0;color:rgba(246,243,238,.86);font-size:1.05rem}
 .eyebrow{font:400 italic 1rem/1 Fraunces,Georgia,serif;color:var(--brass-lt);letter-spacing:.04em;margin:0 0 22px;text-align:left}
-.hero__sub{margin:28px 0 0;color:rgba(246,243,238,.72);font-size:1.05rem}
-.hero__btns{display:flex;flex-wrap:wrap;gap:14px;margin:38px 0 0}
-.hero .btn:not(.btn--ghost){background:var(--bone);color:var(--ink);border-color:var(--bone)}
-.hero .btn:not(.btn--ghost):hover{background:var(--brass);border-color:var(--brass);color:#fff}
-.hero__meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:24px;margin:clamp(48px,8vh,88px) 0 0;padding-top:28px;border-top:1px solid rgba(246,243,238,.16)}
-.hero__meta dt{font:500 10px/1 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:rgba(246,243,238,.5);margin-bottom:9px}
-.hero__meta dd{margin:0;font-size:.95rem;color:rgba(246,243,238,.9)}
+.story__btns{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0 0}
+.story__foot{position:sticky;bottom:0;z-index:4;display:flex;justify-content:space-between;gap:20px;margin-block:-56px 0;height:56px;align-items:center;font:500 11px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(246,243,238,.72)}
+.story__foot a{padding:16px 0;color:var(--brass-lt)}
+.story__foot a:hover{color:var(--bone)}
+.story__rail{display:none}
+.facts{background:var(--ink);color:var(--bone);padding-block:34px}
+.facts dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:24px;margin-block:0}
+.facts dt{font:500 10px/1 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:rgba(246,243,238,.6);margin-bottom:9px}
+.facts dd{margin:0;font-size:.95rem;color:rgba(246,243,238,.9)}
+#about:focus{outline:0}
+
+.story--on{height:900svh}
+.story--on .story__stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.story--on .scene{position:absolute;inset:0;min-height:0}
+/* Only the current still is shown, so the lazy ones load as they are reached. */
+.story--on .scene:not(.is-on) picture{display:none}
+/* One shade for all six, and no stills loaded or painted under the film. */
+.story:not(.story--on) .story__stage::after,.story--on .scene::after,.story--film .scene picture{display:none}
+.story__film{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity .4s var(--ease)}
+.story__film.is-drawn{opacity:1}
+.story--on .scene:not(.is-on) .scene__copy{pointer-events:none}
+.story--on .scene__copy{will-change:transform,opacity;opacity:var(--seen,0);transform:translateY(calc((1 - var(--seen,0)) * 26px))}
+.story--on .scene:first-child .scene__copy{opacity:var(--seen,1);transform:translateY(calc((var(--seen,1) - 1) * 26px))}
+.story--on .story__foot{position:absolute;inset:auto 0 0;margin-block:0}
+/* A link out of the story jumps: gliding would race through the whole film. */
+html:has(.story--on){scroll-behavior:auto}
+/* Lift the words clear of the consent panel. A transform, so nothing reflows. */
+body:has(.consent) .story--on .scene__copy{translate:0 -84px}
+@media (max-width:860px){body:has(.consent) .story--on .scene__copy{translate:0 -132px}}
+@media (min-width:861px){
+  .story--on .story__rail{position:absolute;right:22px;top:50%;z-index:4;display:grid;gap:14px;transform:translateY(-50%)}
+  .story__rail i{width:6px;height:6px;border-radius:50%;background:rgba(246,243,238,.4);transition:background .3s,transform .3s var(--ease)}
+  .story__rail .is-on{background:var(--brass-lt);transform:scale(1.7)}
+}
 
 /* marquee */
 .marquee{background:var(--ink-2);color:var(--brass-lt);overflow:hidden;padding:15px 0;border-block:1px solid rgba(246,243,238,.1)}
@@ -195,6 +220,7 @@ a{color:inherit;text-decoration:none;transition:color .3s var(--ease)}
 /* reveal */
 .r{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .r.in{opacity:1;transform:none}
+@media (scripting:none){.r{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .r{opacity:1;transform:none;transition:none}

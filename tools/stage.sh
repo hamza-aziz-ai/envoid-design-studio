@@ -6,7 +6,8 @@
 # Two jobs it does beyond copying:
 #   - leaves the toolchain behind, so only the site ships;
 #   - appends ?v=<token> to the stylesheet and every root-level script, by
-#     pattern so a new page's script is covered without editing this file.
+#     pattern so a new page's script is covered without editing this file, and
+#     to the home page film and stills, so new footage can keep the file names.
 #     Cloudflare caches those
 #     for four hours in front of Pages, and without a changing query a visitor
 #     keeps the old CSS against the new HTML. Source files stay clean: the
@@ -67,6 +68,7 @@ if [ -n "$TOKEN" ]; then
     sed -i \
       -e "s|\"/styles\.css\"|\"/styles.css?v=${TOKEN}\"|g" \
       -e "s|\"/\([a-z0-9-]*\)\.js\"|\"/\1.js?v=${TOKEN}\"|g" \
+      -e "s#\(/assets/story/[a-z0-9-]*\.[a-z0-9]*\)#\1?v=${TOKEN}#g" \
       "$f"
   done < <(find "$DEST" -name "*.html")
   echo "stage: cache-busted assets with v=${TOKEN}"

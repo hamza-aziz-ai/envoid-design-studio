@@ -2,7 +2,11 @@
 const nav = document.getElementById('nav');
 const burger = document.getElementById('burger');
 
-const onScroll = () => nav.classList.toggle('nav--solid', window.scrollY > 40);
+// On the home page it stays clear over the pinned story and turns solid after it.
+const onScroll = () => {
+  const story = document.querySelector('.story--on');
+  nav.classList.toggle('nav--solid', window.scrollY > (story ? story.offsetHeight - 80 : 40));
+};
 onScroll();
 addEventListener('scroll', onScroll, { passive: true });
 

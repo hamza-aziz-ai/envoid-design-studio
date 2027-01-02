@@ -6,6 +6,32 @@ Entries made during AI-assisted sessions record the model, because behaviour dif
 
 ---
 
+## D-030 — The home page opens with a film tied to the scroll
+
+**Date:** 2027-01-01 · **Model:** claude-opus-5-6 (Claude Code), planned in council with Codex
+
+**Context:** The studio sent two reels, a construction site told as one scroll-driven film and a building whose floor lifts out into a cutaway model, and asked for the home page to be upgraded to something like them. The technique is borrowed; no wording, layout or footage is.
+
+**Built:** six scenes in place of the old hero: empty plot at sunrise, structure, finished house at dusk, the house opening into a cutaway, the bare living room, the same room furnished. `story.js` pins them and sets a film's position from the scroll. Everything below the hero is unchanged.
+- **Footage is ours.** `tools/story/film.py` models and renders the house in Blender; `tools/story/encode.sh` turns the frames into the film and stills. It is an invented house, not a project, so the page labels it "Illustration".
+- **One unbroken take.** The first version was three shots cross-faded, and it read as leaps. Now one camera moves through one world without a cut: dawn, day and dusk while the house goes up, night while its roof lifts off, morning in the same living room. Nothing pops in or out; parts grow, pour, rise or shrink. The house is therefore unfurnished until the last scene.
+- **A film per screen.** 1080p for landscape screens and a portrait render for phones, both H.264. Screens above 2200 real pixels start on the 1080p film and change to a 4K HEVC one once it has arrived, unless the connection is 3G or the browser cannot play HEVC. In H.264 the same detail took 38 MB, and a file small enough to be light lost the fabric and smeared the glass.
+- **Down plays, up seeks.** Scrolling down, the film plays at the scroll's own speed; at a full 3840 pixels, seeking for every frame drew about 24 frames a second on the test laptop and playing about 40. At that laptop's own 2560 pixels the 4K film draws about 60 going down and about 40 going up, where it still seeks.
+- **The stills are the page; the film is an extra.** The six stills with their words are ordinary markup in normal flow. Without JavaScript, or with reduced motion, data saving, a 2G connection or a very short window, that is what shows. If the film fails to load, the stills change with the scroll instead.
+- **The film costs nothing until it is wanted.** It is fetched after the first scroll inside the story, never for a visitor who jumps straight to a section.
+- **Fetched whole into a blob.** Seeking then does not depend on the server answering byte ranges, which Python's `http.server`, used by the preview and Lighthouse, does not.
+- **Same file names for new footage.** `tools/stage.sh` stamps `/assets/story/` references with the release token, and the chapters are sixths of whatever length the film has, so replacing the files needs no page edit.
+- **Links on the home page jump instead of gliding** while the story is pinned, because gliding would race through the whole film.
+- **`.r` content is now visible with JavaScript off**, on every page, through `@media (scripting: none)`. It was invisible before.
+
+**Rejected:** AI video made from the old hero image (paid credits, and the image would go to a third party); a sequence of several hundred images (more code, more memory on phones); a scroll library (the page needs one sticky element and one seek); hiding `.r` from `main.js` instead of CSS (content would show, vanish and return while the script loads).
+
+**Trade-off:** the first visit that scrolls downloads a film: 5 MB on a phone, 10 MB on an ordinary screen, and 37 MB on a large one, which gets the 1080p film and then the 4K one. Clickable floors and rooms, as in the second reel, are not built; if wanted they belong behind the click-to-load three.js boundary of D-026 and D-027.
+
+**Proof:** `tools/story/check.js` drives a real browser at desktop and phone size through every scene forwards and backwards, the skip link and its focus, direct section links, reduced motion, data saving, no JavaScript and a missing film. Not proved there: smoothness on a real iPhone or Android phone.
+
+---
+
 ## D-029 — Suggested furniture layouts in "Will it fit?", by rule
 
 **Date:** 2026-11-22 · **Model:** claude-opus-5-5 (Claude Code)
