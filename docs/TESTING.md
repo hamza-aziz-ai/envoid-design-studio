@@ -40,7 +40,7 @@ Then walk the paths by hand:
 
 | Path | Expected |
 | --- | --- |
-| `http://localhost:8000/` | Home renders, hero image present, no console errors |
+| `http://localhost:8000/` | Home renders, the six scenes change as you scroll, no console errors |
 | `http://localhost:8000/projects/` | 23 tiles, rows share a height, no letterboxing |
 | `http://localhost:8000/deep/nested/anything` | The styled 404 page, not an unstyled one |
 | `http://localhost:8000/contact/` | Map iframe, form, no console errors |

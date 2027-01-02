@@ -59,7 +59,7 @@ URLs carry no file extension. GitHub Pages serves `<dir>/index.html` at `<dir>/`
 
 | Path | Served at | Purpose |
 | --- | --- | --- |
-| `index.html` | `/` | Home: hero, about, services, process, selected work, contact form |
+| `index.html` | `/` | Home: scroll story, about, services, process, selected work, contact form |
 | `projects/index.html` | `/projects/` | Full gallery, 23 renders across four sections |
 | `contact/index.html` | `/contact/` | Studio details, map, enquiry form |
 | `services/index.html` | `/services/` | Services hub |

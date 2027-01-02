@@ -164,7 +164,7 @@ def check_page(name, html):
 
     # Every local reference must resolve, srcset candidates included: a renamed
     # variant is invisible until a browser happens to pick that width.
-    refs = find(r'(?:src|href)="(?!https?:|mailto:|tel:|data:|#|//)([^"?#]+)"', html)
+    refs = find(r'(?:src|href|data-film|data-film-4k|data-film-phone)="(?!https?:|mailto:|tel:|data:|#|//)([^"?#]+)"', html)
     for candidates in find(r'srcset="([^"]+)"', html):
         refs += [c.strip().split()[0] for c in candidates.split(",") if c.strip()]
     for ref in refs:

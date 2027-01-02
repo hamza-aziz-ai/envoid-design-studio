@@ -23,7 +23,8 @@
 <meta property="og:image:height" content="900">
 <meta property="og:image:alt" content="Front elevation of a marriage hall designed by Envoid Design Studio">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="image" href="/assets/hero-1200.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/story/still-1-desktop.webp" imagesrcset="/assets/story/still-1-desktop.webp 1920w, /assets/story/still-1-4k.webp 3840w" imagesizes="100vw" type="image/webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/story/still-1-phone.webp" type="image/webp" media="not all and (min-aspect-ratio: 1/1)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@300;400;500;600&display=swap">
@@ -57,27 +58,72 @@
 <main id="main">
 <a id="top"></a>
 
-<section class="hero">
-  <div class="hero__bg" aria-hidden="true"></div>
-  <div class="wrap hero__inner">
-    <p class="eyebrow r">Architecture begins within</p>
-    <h1 class="r">Creating spaces that <em>inspire</em></h1>
-    <p class="hero__sub r">Architecture and interior design focused on sustainable innovation and human-centred spaces — from first sketch to handover.</p>
-    <div class="hero__btns r">
-      <a class="btn" href="#contact">Start a project</a>
-      <a class="btn btn--ghost" href="#projects">View our work</a>
+<!-- Six stills with their words, readable as they stand. story.js pins them and lays a film over the stills, driven by the scroll. -->
+<section class="story" id="story" aria-label="From empty plot to finished home" data-film="/assets/story/film-desktop.mp4" data-film-4k="/assets/story/film-4k.mp4" data-film-phone="/assets/story/film-phone.mp4">
+  <div class="story__stage">
+    <div class="scene scene--shade is-on">
+      <picture><source media="(min-aspect-ratio: 1/1)" type="image/webp" sizes="100vw" srcset="/assets/story/still-1-desktop.webp 1920w, /assets/story/still-1-4k.webp 3840w"><img src="/assets/story/still-1-phone.webp" alt="" width="1280" height="1920" fetchpriority="high"></picture>
+      <div class="wrap scene__copy">
+        <p class="eyebrow">Architecture begins within</p>
+        <h1>Creating spaces that <em>inspire</em></h1>
+        <p>Architecture and interior design focused on sustainable innovation and human-centred spaces — from first sketch to handover.</p>
+        <div class="story__btns">
+          <a class="btn btn--light" href="#contact">Start a project</a>
+          <a class="btn btn--ghost" href="#projects">View our work</a>
+        </div>
+      </div>
     </div>
-    <dl class="hero__meta r">
-      <div><dt>Based in</dt><dd>Vaishali, Ghaziabad</dd></div>
-      <div><dt>Serving</dt><dd>Delhi NCR &amp; pan-India</dd></div>
-      <div><dt>Sectors</dt><dd>Residential · Commercial · Institutional</dd></div>
-    </dl>
+    <div class="scene">
+      <picture><source media="(min-aspect-ratio: 1/1)" type="image/webp" sizes="100vw" srcset="/assets/story/still-2-desktop.webp 1920w, /assets/story/still-2-4k.webp 3840w"><img src="/assets/story/still-2-phone.webp" alt="" width="1280" height="1920" loading="lazy" decoding="async"></picture>
+      <div class="wrap scene__copy">
+        <h2>Drawn first, then <em>built</em>.</h2>
+        <p>Working drawings and structural coordination your contractor can build from.</p>
+      </div>
+    </div>
+    <div class="scene">
+      <picture><source media="(min-aspect-ratio: 1/1)" type="image/webp" sizes="100vw" srcset="/assets/story/still-3-desktop.webp 1920w, /assets/story/still-3-4k.webp 3840w"><img src="/assets/story/still-3-phone.webp" alt="" width="1280" height="1920" loading="lazy" decoding="async"></picture>
+      <div class="wrap scene__copy">
+        <h2>From first sketch to <em>handover</em>.</h2>
+        <p>Architecture, interiors and execution from one studio.</p>
+      </div>
+    </div>
+    <div class="scene">
+      <picture><source media="(min-aspect-ratio: 1/1)" type="image/webp" sizes="100vw" srcset="/assets/story/still-4-desktop.webp 1920w, /assets/story/still-4-4k.webp 3840w"><img src="/assets/story/still-4-phone.webp" alt="" width="1280" height="1920" loading="lazy" decoding="async"></picture>
+      <div class="wrap scene__copy">
+        <h2>Every room, <em>planned together</em>.</h2>
+        <p>Layouts resolved as one plan, before work starts on site.</p>
+      </div>
+    </div>
+    <div class="scene">
+      <picture><source media="(min-aspect-ratio: 1/1)" type="image/webp" sizes="100vw" srcset="/assets/story/still-5-desktop.webp 1920w, /assets/story/still-5-4k.webp 3840w"><img src="/assets/story/still-5-phone.webp" alt="" width="1280" height="1920" loading="lazy" decoding="async"></picture>
+      <div class="wrap scene__copy">
+        <h2>Light comes before <em>finishes</em>.</h2>
+        <p>Sun path and daylight studies guide openings, shading and orientation.</p>
+      </div>
+    </div>
+    <div class="scene scene--shade">
+      <picture><source media="(min-aspect-ratio: 1/1)" type="image/webp" sizes="100vw" srcset="/assets/story/still-6-desktop.webp 1920w, /assets/story/still-6-4k.webp 3840w"><img src="/assets/story/still-6-phone.webp" alt="" width="1280" height="1920" loading="lazy" decoding="async"></picture>
+      <div class="wrap scene__copy">
+        <h2>A space <em>ready to use</em>.</h2>
+        <p>Joinery, materials, lighting and styling, managed to handover.</p>
+      </div>
+    </div>
+    <div class="story__rail" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="wrap story__foot"><span>Illustration</span><a href="#about">Skip the story<span aria-hidden="true"> ↓</span></a></p>
   </div>
+</section>
+
+<section class="facts" aria-label="At a glance">
+  <dl class="wrap">
+    <div><dt>Based in</dt><dd>Vaishali, Ghaziabad</dd></div>
+    <div><dt>Serving</dt><dd>Delhi NCR &amp; pan-India</dd></div>
+    <div><dt>Sectors</dt><dd>Residential · Commercial · Institutional</dd></div>
+  </dl>
 </section>
 
 <section class="marquee" aria-hidden="true"><div class="marquee__track"><span>Designing spaces. Defining experiences. &nbsp;·&nbsp; Predict the future by creating it. &nbsp;·&nbsp; Create with us. &nbsp;·&nbsp;</span><span>Designing spaces. Defining experiences. &nbsp;·&nbsp; Predict the future by creating it. &nbsp;·&nbsp; Create with us. &nbsp;·&nbsp;</span></div></section>
 
-<section id="about" class="sec">
+<section id="about" class="sec" tabindex="-1">
   <div class="wrap grid grid--about">
     <div class="r">
       <p class="label">About the studio</p>
@@ -341,6 +387,7 @@
 </footer>
 
 <script src="/main.js" defer></script>
+<script src="/story.js" defer></script>
 <script src="/analytics.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3.12.1/dist/email.min.js" defer integrity="sha384-VDbnsk/qjpIVHPQMkJiROI+vW/7cw0k8TFYVLUabm7EWoLEDwcXh09XQ6gQ86Y0B" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="/contact.js" defer></script>
