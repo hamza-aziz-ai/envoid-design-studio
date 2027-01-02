@@ -5,10 +5,12 @@
 (() => {
   const story = document.getElementById('story');
   if (!story) return;
+  const stage = story.querySelector('.story__stage');
   const scenes = [...story.querySelectorAll('.scene')];
   const dots = story.querySelectorAll('.story__rail i');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const tall = matchMedia('(min-height: 480px)');
+  const tall = matchMedia('(min-height: 300px)');
+  const mouse = matchMedia('(pointer: fine)');
   const wide = matchMedia('(min-aspect-ratio: 1/1)');
   const net = navigator.connection || {};
   const clamp = (n) => Math.min(1, Math.max(0, n));
@@ -22,13 +24,14 @@
   let frame = 0;
   let then = 0;     // when the last step was taken
 
-  const where = () => clamp(-story.getBoundingClientRect().top / (story.offsetHeight - innerHeight)) * scenes.length;
+  const where = () => clamp(-story.getBoundingClientRect().top / (story.offsetHeight - stage.offsetHeight)) * scenes.length;
   // Real pixels, so a 4K screen gets the 4K film unless its connection is slow
-  // or the browser cannot play HEVC.
+  // or the browser cannot play HEVC. Phones and tablets, whose small screens count
+  // as many pixels, are spared the download.
   // It starts on the lighter one, which is there in a fraction of the time.
   const hevc = document.createElement('video').canPlayType('video/mp4; codecs="hvc1.1.6.L150.B0"');
   const films = () => (!wide.matches ? [story.dataset.filmPhone]
-    : innerWidth * devicePixelRatio > 2200 && hevc && net.effectiveType !== '3g' ? [story.dataset.film, story.dataset['film-4k']] : [story.dataset.film]);
+    : mouse.matches && innerWidth * devicePixelRatio > 2200 && hevc && net.effectiveType !== '3g' ? [story.dataset.film, story.dataset['film-4k']] : [story.dataset.film]);
   const inView = () => story.getBoundingClientRect().bottom > 0;
 
   function words() {

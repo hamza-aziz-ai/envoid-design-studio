@@ -15,6 +15,12 @@ const SIZES = {
   phone: { width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
 };
 
+// width, height with the browser's bar showing, height without it
+const SCREENS = {
+  'small phone': [320, 480, 568], android: [360, 592, 648], iphone: [390, 664, 745], tablet: [768, 954, 1024],
+  'small phone on its side': [667, 331, 375], 'iphone on its side': [844, 340, 390],
+};
+
 async function open(browser, size, { calm, js = true, path = '', before } = {}) {
   const page = await browser.newPage();
   page.films = [];
@@ -110,6 +116,46 @@ const checks = {
     assert(await page.evaluate(() => { const i = document.querySelector('.scene.is-on img'); return i.complete && i.naturalWidth > 0; }), 'the still is there');
     assert.deepEqual(page.faults, []);
   },
+  // Phones and a tablet, first with the browser's bar showing, then hidden. Headless
+  // Chrome has no such bar, so its two heights are written into the stylesheet.
+  async fit(browser, size) {
+    const [width, small, large] = SCREENS[size];
+    const page = await browser.newPage();
+    const films = [];
+    const view = (height) => page.setViewport({ width, height, isMobile: true, hasTouch: true, deviceScaleFactor: 3 });
+    await view(small);
+    await page.setRequestInterception(true);
+    page.on('request', async (r) => {
+      if (/film-/.test(r.url())) { films.push(r.url().match(/film-(\w+)/)[1]); return r.respond({ status: 404 }); }
+      if (!/styles\.css/.test(r.url())) return r.continue();
+      const px = (h) => (_, n) => `${n * h / 100}px`;
+      const css = (await (await fetch(r.url())).text()).replace(/([\d.]+)lvh/g, px(large)).replace(/([\d.]+)svh/g, px(small));
+      return r.respond({ contentType: 'text/css', body: css });
+    });
+    await page.goto(url, { waitUntil: 'load' });
+    const look = () => page.evaluate(() => {
+      const box = (s) => document.querySelector(s).getBoundingClientRect();
+      const words = [...document.querySelectorAll('.scene.is-on .scene__copy > *')].filter((x) => x.offsetHeight).map((x) => x.getBoundingClientRect());
+      const ask = document.querySelector('.consent')?.getBoundingClientRect();
+      return {
+        on: !!document.querySelector('.story--on'),
+        menu: words[0].top - box('#nav .logo').bottom, foot: box('.story__foot').top - words.at(-1).bottom,
+        ask: ask && words.some((w) => w.bottom > ask.top && w.right > ask.left),
+        below: box('.story__foot').bottom - innerHeight, strip: innerHeight - box('.story__stage').bottom,
+        wide: document.documentElement.scrollWidth - innerWidth,
+      };
+    });
+    await page.waitForSelector('.consent');
+    await wait(300);
+    const fits = (s, when) => assert(s.on && s.menu > 0 && s.foot >= 0 && !s.ask && s.below <= 1 && s.strip <= 1 && s.wide <= 0, `${when}: ${JSON.stringify(s)}`);
+    fits(await look(), 'asking for consent');
+    await page.click('.consent .btn--ghost');
+    await wait(200);
+    fits(await look(), 'first words');
+    await view(large);
+    for (let n = 1; n < 6; n++) { await go(page, n + 0.55); fits(await look(), `scene ${n}`); }
+    assert.deepEqual([...new Set(films)], [width > large ? 'desktop' : 'phone'], 'never the 4K film on a phone');
+  },
   async jump(browser, size) {
     const page = await open(browser, size, { path: '#contact' });
     await wait(700);
@@ -127,8 +173,9 @@ async function run(c, s) {
 }
 
 (async () => {
-  const { story, ...rest } = checks;
+  const { story, fit, ...rest } = checks;
   await Promise.all(Object.keys(rest).flatMap((c) => Object.keys(SIZES).map((s) => run(c, s))));
+  await Promise.all(Object.keys(SCREENS).map((s) => run('fit', s)));
   // The film has 1.1 seconds to come to rest, so nothing else may be decoding.
   for (const s of Object.keys(SIZES)) await run('story', s);
 })();
